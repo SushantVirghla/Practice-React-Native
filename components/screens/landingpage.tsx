@@ -1,29 +1,24 @@
 import React from "react";
-import { View, Text, StyleSheet, FlatList } from "react-native";
-import NotesCard from "./notescard";
-import AddNoteButton from "./AddNoteButton";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { useNotes } from "../../contexts/NotesContext";
+import AddNoteButton from "./AddNoteButton";
+import NotesCard from "./notescard";
 
 export default function LandingPage() {
   const { notes } = useNotes();
 
   return (
     <View style={styles.container}>
-      {/* Header */}
       <Text style={styles.title}>Your Notes</Text>
 
-      {/* Notes Grid */}
       <FlatList
         data={notes}
         keyExtractor={(item) => item.id}
         numColumns={2}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <NotesCard note={item} />
-        )}
+        renderItem={({ item }) => <NotesCard note={item} />}
       />
 
-      {/* Floating Add Button */}
       <AddNoteButton />
     </View>
   );
